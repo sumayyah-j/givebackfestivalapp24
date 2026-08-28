@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Give Back Fest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#B9502B">
+  <title>Give Back Festival Staff App</title>
+  <template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#B9502B"/><text x="50" y="58" font-size="34" text-anchor="middle" fill="#fff" font-family="sans-serif" font-weight="700">GB</text></svg></template>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Anton&display=swap" rel="stylesheet">
+  <style>
+    @keyframes sheetUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  </style>
+</helmet>
+<div style="height:100%;width:100%;display:flex;flex-direction:column;background:{{ theme.bg }};font-family:{{ theme.bodyFont }};position:relative;overflow:hidden;">
+
+  <!-- ===== SCREEN CONTENT ===== -->
+  <div style="flex:1;overflow:auto;padding-top:58px;">
+
+    <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+      <div style="padding:4px 20px 28px;">
+        <div style="font-family:{{ theme.headerFont }};font-size:30px;font-weight:700;color:{{ theme.text }};letter-spacing:-0.3px;">Hi, Staff 👋</div>
+        <div style="font-size:15px;color:{{ theme.textMuted }};margin-top:4px;">{{ theme.roleLabel }}</div>
+
+        <div style="margin-top:20px;position:relative;border-radius:{{ theme.radiusPx }};padding:20px 20px;color:#fff;overflow:hidden;background:{{ theme.accent }} url('./assets/flyer-hero-small.jpg') center 15%/cover;">
+          <div style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(10,30,12,0.55), rgba(10,30,12,0.85));"></div>
+          <div style="position:relative;">
+            <div style="font-size:12px;letter-spacing:1.5px;text-transform:uppercase;opacity:0.9;">24th Annual</div>
+            <div style="font-family:{{ theme.headerFont }};font-size:26px;font-weight:400;margin-top:2px;letter-spacing:0.5px;">GIVE BACK FESTIVAL</div>
+            <div style="font-size:14px;margin-top:8px;opacity:0.95;line-height:1.4;">Nicetown Park · 4300 Germantown Ave<br/>Philadelphia, PA · Aug 7–8, 2026</div>
+          </div>
+        </div>
+        <div style="margin-top:12px;text-align:center;font-family:{{ theme.headerFont }};font-size:20px;font-weight:700;letter-spacing:0.3px;color:#fff;background:{{ theme.accent }};border-radius:14px;padding:14px 0;box-shadow:0 4px 14px color-mix(in oklch, {{ theme.accent }} 45%, transparent);">{{ countdownText }}</div>
+
+        <sc-if value="{{ alertBanner }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:12px;background:{{ theme.card }};border-left:4px solid {{ theme.accent }};border-radius:10px;padding:12px 14px;font-size:13.5px;color:{{ theme.text }};line-height:1.4;">⚠ {{ alertBanner }}</div>
+        </sc-if>
+
+        <sc-if value="{{ showHowTo }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:12px;background:{{ theme.bg }};border:1px dashed {{ theme.divider }};border-radius:14px;padding:14px 16px;">
+            <div style="font-size:13px;font-weight:700;color:{{ theme.text }};margin-bottom:6px;">How to use this app</div>
+            <div style="font-size:13px;color:{{ theme.textMuted }};line-height:1.5;">Tap a tab below to jump to Schedule, Vendors, Contacts, or the Map. Tap any vendor to check them in, or any contact/map zone for details. Everything updates instantly — no saving needed.</div>
+          </div>
+        </sc-if>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;">
+          <div style="background:{{ theme.card }};border-radius:{{ theme.radiusPx }};padding:14px 16px;border:1px solid {{ theme.divider }};">
+            <div style="font-size:22px;font-weight:700;color:{{ theme.text }};">{{ vendorsCheckedInCount }}<span style="font-size:14px;color:{{ theme.textMuted }};font-weight:500;">/{{ vendorsTotalCount }}</span></div>
+            <div style="font-size:12.5px;color:{{ theme.textMuted }};margin-top:2px;">Vendors checked in</div>
+          </div>
+          <div style="background:{{ theme.card }};border-radius:{{ theme.radiusPx }};padding:14px 16px;border:1px solid {{ theme.divider }};">
+            <div style="font-size:22px;font-weight:700;color:{{ theme.text }};">{{ contactsCount }}</div>
+            <div style="font-size:12.5px;color:{{ theme.textMuted }};margin-top:2px;">Point of contacts</div>
+          </div>
+        </div>
+
+        <div style="font-size:13px;font-weight:600;color:{{ theme.textMuted }};text-transform:uppercase;letter-spacing:0.5px;margin-top:24px;margin-bottom:10px;">Quick actions</div>
+        <sc-for list="{{ quickActions }}" as="qa" hint-placeholder-count="3">
+          <div onClick="{{ qa.onClick }}" style="display:flex;align-items:center;gap:12px;background:{{ theme.card }};border:1px solid {{ theme.divider }};border-radius:14px;padding:14px 16px;margin-bottom:10px;cursor:pointer;">
+            <div style="width:10px;height:10px;border-radius:50%;background:{{ qa.color }};flex-shrink:0;"></div>
+            <div style="flex:1;font-size:15.5px;color:{{ theme.text }};font-weight:500;">{{ qa.label }}</div>
+            <div style="color:{{ theme.textMuted }};font-size:16px;">›</div>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isSchedule }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:4px 20px 28px;">
+        <div style="font-family:{{ theme.headerFont }};font-size:26px;font-weight:700;color:{{ theme.text }};">Schedule</div>
+
+        <input type="text" placeholder="Search sets…" value="{{ scheduleSearch }}" onChange="{{ onScheduleSearch }}" style="width:100%;box-sizing:border-box;margin-top:14px;padding:11px 14px;border-radius:12px;border:1px solid {{ theme.divider }};background:{{ theme.card }};font-size:14.5px;color:{{ theme.text }};"/>
+
+        <div style="display:flex;gap:8px;margin-top:12px;">
+          <sc-for list="{{ dayTabs }}" as="d" hint-placeholder-count="2">
+            <div onClick="{{ d.onClick }}" style="flex:1;text-align:center;padding:10px 0;border-radius:12px;font-size:14.5px;font-weight:600;cursor:pointer;background:{{ d.bg }};color:{{ d.color }};">{{ d.label }}</div>
+          </sc-for>
+        </div>
+
+        <div style="display:flex;gap:8px;margin-top:12px;overflow-x:auto;padding-bottom:4px;">
+          <sc-for list="{{ stageChips }}" as="s" hint-placeholder-count="4">
+            <div onClick="{{ s.onClick }}" style="flex-shrink:0;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;background:{{ s.bg }};color:{{ s.color }};border:1px solid {{ s.border }};">{{ s.label }}</div>
+          </sc-for>
+        </div>
+
+        <div style="margin-top:16px;">
+          <sc-for list="{{ filteredSchedule }}" as="set" hint-placeholder-count="4">
+            <div style="padding:13px 0;border-bottom:1px solid {{ theme.divider }};">
+              <div style="flex:1;">
+                <div style="font-size:12.5px;font-weight:600;color:{{ theme.textMuted }};">{{ set.time }}</div>
+                <div style="font-size:15.5px;font-weight:600;color:{{ theme.text }};margin-top:2px;">{{ set.act }}</div>
+                <div style="display:inline-block;margin-top:5px;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;background:{{ set.stageBg }};color:{{ set.stageColor }};">{{ set.stage }}</div>
+              </div>
+            </div>
+          </sc-for>
+          <sc-if value="{{ scheduleEmpty }}" hint-placeholder-val="{{ false }}">
+            <div style="text-align:center;color:{{ theme.textMuted }};font-size:14px;padding:32px 0;">No sets match this filter.</div>
+          </sc-if>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isVendors }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:4px 20px 28px;">
+        <div style="font-family:{{ theme.headerFont }};font-size:26px;font-weight:700;color:{{ theme.text }};">Vendor Check-In</div>
+        <div style="font-size:14px;color:{{ theme.textMuted }};margin-top:4px;">{{ vendorsCheckedInCount }} of {{ vendorsTotalCount }} booths checked in</div>
+
+        <input type="text" placeholder="Search vendors…" value="{{ vendorSearch }}" onChange="{{ onVendorSearch }}" style="width:100%;box-sizing:border-box;margin-top:14px;padding:11px 14px;border-radius:12px;border:1px solid {{ theme.divider }};background:{{ theme.card }};font-size:14.5px;color:{{ theme.text }};"/>
+
+        <div style="display:flex;gap:8px;margin-top:12px;overflow-x:auto;padding-bottom:4px;">
+          <sc-for list="{{ vendorCategoryChips }}" as="c" hint-placeholder-count="4">
+            <div onClick="{{ c.onClick }}" style="flex-shrink:0;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;background:{{ c.bg }};color:{{ c.color }};border:1px solid {{ c.border }};">{{ c.label }}</div>
+          </sc-for>
+        </div>
+
+        <div style="margin-top:14px;">
+          <sc-for list="{{ filteredVendors }}" as="v" hint-placeholder-count="4">
+            <div style="background:{{ theme.card }};border:1px solid {{ theme.divider }};border-radius:{{ theme.radiusPx }};padding:14px 16px;margin-bottom:10px;">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+                <div>
+                  <div style="font-size:15.5px;font-weight:600;color:{{ theme.text }};">{{ v.name }}</div>
+                  <div style="font-size:12.5px;color:{{ theme.textMuted }};margin-top:3px;">Booth {{ v.booth }} · {{ v.category }}</div>
+                  <div style="font-size:12.5px;color:{{ theme.textMuted }};margin-top:2px;">Confirmed: {{ v.loadIn }} · Contact: {{ v.contact }}</div>
+                </div>
+                <div onClick="{{ v.onToggle }}" style="flex-shrink:0;padding:7px 12px;border-radius:999px;font-size:12.5px;font-weight:600;cursor:pointer;background:{{ v.statusBg }};color:{{ v.statusColor }};white-space:nowrap;">{{ v.statusText }}</div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isContacts }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:4px 20px 28px;">
+        <div style="font-family:{{ theme.headerFont }};font-size:26px;font-weight:700;color:{{ theme.text }};">Point of Contacts</div>
+        <div style="font-size:14px;color:{{ theme.textMuted }};margin-top:4px;">Tap a contact for radio channel &amp; direct line</div>
+
+        <div style="margin-top:16px;">
+          <sc-for list="{{ contacts }}" as="p" hint-placeholder-count="6">
+            <div onClick="{{ p.onClick }}" style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid {{ theme.divider }};cursor:pointer;">
+              <div style="width:42px;height:42px;border-radius:50%;background:{{ p.avatarBg }};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;flex-shrink:0;">{{ p.initials }}</div>
+              <div style="flex:1;">
+                <div style="font-size:15.5px;font-weight:600;color:{{ theme.text }};">{{ p.name }}</div>
+                <div style="font-size:13px;color:{{ theme.textMuted }};margin-top:1px;">{{ p.role }}</div>
+              </div>
+              <div style="color:{{ theme.textMuted }};font-size:16px;">›</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isMap }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:4px 20px 28px;">
+        <div style="font-family:{{ theme.headerFont }};font-size:26px;font-weight:700;color:{{ theme.text }};">Festival Map</div>
+        <div style="font-size:14px;color:{{ theme.textMuted }};margin-top:4px;">Nicetown Park · tap a zone for details</div>
+
+        <div style="position:relative;width:100%;aspect-ratio:340/460;background:{{ theme.mapBg }};border-radius:{{ theme.radiusPx }};margin-top:16px;overflow:hidden;border:1px solid {{ theme.divider }};">
+          <sc-for list="{{ mapZones }}" as="z" hint-placeholder-count="9">
+            <div onClick="{{ z.onClick }}" style="position:absolute;left:{{ z.leftPct }}%;top:{{ z.topPct }}%;width:{{ z.wPct }}%;height:{{ z.hPct }}%;background:{{ z.color }};border-radius:{{ z.radius }};display:flex;align-items:center;justify-content:center;text-align:center;padding:3px;cursor:pointer;box-sizing:border-box;border:2px solid {{ z.selectedBorder }};transform:rotate({{ z.rotateDeg }}deg);">
+              <span style="font-size:9.5px;font-weight:700;color:{{ z.textColor }};line-height:1.15;">{{ z.label }}</span>
+            </div>
+          </sc-for>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;">
+          <sc-for list="{{ mapLegend }}" as="l" hint-placeholder-count="4">
+            <div style="display:flex;align-items:center;gap:6px;">
+              <div style="width:10px;height:10px;border-radius:3px;background:{{ l.color }};"></div>
+              <span style="font-size:12.5px;color:{{ theme.textMuted }};">{{ l.label }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+  </div>
+
+  <!-- ===== TAB BAR ===== -->
+  <div style="flex-shrink:0;display:flex;padding:8px 8px 26px;background:{{ theme.tabBarBg }};border-top:1px solid {{ theme.divider }};backdrop-filter:blur(10px);">
+    <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5">
+      <div onClick="{{ t.onClick }}" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;padding:4px 0;">
+        <div style="width:8px;height:8px;border-radius:50%;background:{{ t.dotColor }};"></div>
+        <div style="font-size:10.5px;font-weight:600;color:{{ t.labelColor }};">{{ t.label }}</div>
+      </div>
+    </sc-for>
+  </div>
+
+  <!-- ===== CONTACT SHEET ===== -->
+  <sc-if value="{{ selectedContact }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeContact }}" style="position:absolute;inset:0;background:rgba(0,0,0,0.4);z-index:80;animation:fadeIn 0.15s ease;">
+      <div onClick="{{ stop }}" style="position:absolute;left:0;right:0;bottom:0;background:{{ theme.card }};border-radius:24px 24px 0 0;padding:22px 24px 34px;animation:sheetUp 0.2s ease;">
+        <div style="width:36px;height:4px;background:{{ theme.divider }};border-radius:2px;margin:0 auto 18px;"></div>
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div style="width:52px;height:52px;border-radius:50%;background:{{ selectedContact.avatarBg }};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;">{{ selectedContact.initials }}</div>
+          <div>
+            <div style="font-size:18px;font-weight:700;color:{{ theme.text }};">{{ selectedContact.name }}</div>
+            <div style="font-size:13.5px;color:{{ theme.textMuted }};">{{ selectedContact.role }}</div>
+          </div>
+        </div>
+        <div style="margin-top:18px;background:{{ theme.bg }};border-radius:14px;padding:14px 16px;">
+          <div style="display:flex;justify-content:space-between;font-size:14px;padding:6px 0;"><span style="color:{{ theme.textMuted }};">Radio channel</span><span style="color:{{ theme.text }};font-weight:600;">{{ selectedContact.radio }}</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:14px;padding:6px 0;"><span style="color:{{ theme.textMuted }};">Direct line</span><span style="color:{{ theme.text }};font-weight:600;">{{ selectedContact.phone }}</span></div>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:16px;">
+          <a href="{{ selectedContact.callHref }}" target="_blank" rel="noopener" style="flex:1;text-align:center;padding:13px 0;border-radius:14px;background:{{ theme.accent }};color:#fff;font-weight:600;font-size:15px;text-decoration:none;box-sizing:border-box;">Call</a>
+          <a href="{{ selectedContact.textHref }}" target="_blank" rel="noopener" style="flex:1;text-align:center;padding:13px 0;border-radius:14px;background:{{ theme.bg }};color:{{ theme.text }};font-weight:600;font-size:15px;border:1px solid {{ theme.divider }};text-decoration:none;box-sizing:border-box;">Message</a>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ===== MAP ZONE SHEET ===== -->
+  <sc-if value="{{ selectedZone }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeZone }}" style="position:absolute;inset:0;background:rgba(0,0,0,0.4);z-index:80;animation:fadeIn 0.15s ease;">
+      <div onClick="{{ stop }}" style="position:absolute;left:0;right:0;bottom:0;background:{{ theme.card }};border-radius:24px 24px 0 0;padding:22px 24px 34px;animation:sheetUp 0.2s ease;">
+        <div style="width:36px;height:4px;background:{{ theme.divider }};border-radius:2px;margin:0 auto 18px;"></div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:14px;height:14px;border-radius:4px;background:{{ selectedZone.color }};"></div>
+          <div style="font-size:18px;font-weight:700;color:{{ theme.text }};">{{ selectedZone.label }}</div>
+        </div>
+        <div style="font-size:14.5px;color:{{ theme.textMuted }};margin-top:10px;line-height:1.5;">{{ selectedZone.note }}</div>
+      </div>
+    </div>
+  </sc-if>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 402, &quot;height&quot;: 874}, &quot;theme&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;default&quot;: &quot;bold&quot;, &quot;options&quot;: [&quot;bold&quot;, &quot;utility&quot;], &quot;tsType&quot;: &quot;string&quot;}, &quot;mainStageLabel&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;A · Stage&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Map labels&quot;}, &quot;amphitheaterLabel&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;E · Ballin for Peace&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Map labels&quot;}, &quot;youthAreaLabel&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;G · Youth Activities&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Map labels&quot;}, &quot;hospitalityLabel&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;D · Hospitality Tent&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Map labels&quot;}, &quot;mainStageNote&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;Underground Railroad taking place on Friday and the Headliner, HeatWave, will be on Saturday. Sound Check begins 8AM. Stage Manager: DK&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Map details&quot;}, &quot;showTeenSummit&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: false, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Schedule&quot;}, &quot;alertBanner&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Home&quot;}, &quot;radioChannelOverride&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;CH 3&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Contacts&quot;}, &quot;festivalStartDate&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;2026-08-28&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Home&quot;}, &quot;festivalEndDate&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;2026-08-29&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Home&quot;}}">
+const SCHEDULE = [
+  { day: 'Fri', time: '12:00–4:00 PM', act: 'DJ Needed', stage: 'Amphitheatre' },
+  { day: 'Fri', time: '1:00–3:30 PM', act: 'Youth Dance Experience — hosted by Bonnetboy Von (Ant Brown)', stage: 'Amphitheatre' },
+  { day: 'Fri', time: '3:45 PM', act: 'Positive Movement Drumline', stage: 'Amphitheatre' },
+  { day: 'Fri', time: '4:00 PM', act: 'ZAR Awards Youth Scholarship Presentation', stage: 'Amphitheatre' },
+  { day: 'Fri', time: '4:30 PM', act: 'DJ Justin Burbs', stage: 'Amphitheatre' },
+  { day: 'Fri', time: '4:30–6:00 PM', act: 'Tony Manz Entertainment Presents Miss Shirley (Boots on the Ground) — WWUSDS & Artist Showcase', stage: 'Amphitheatre' },
+  { day: 'Fri', time: '6:30–9:30 PM', act: 'Just Believe Festival Day 1 — DJ Kool B (Fashion: Foxy Roxy, Pazzazchic & Sassi, Prettyingup Boutique, Samuel the King; Performances: Gobbana, ToneAro$e, Christian Robert, Michael Isiah, Jhonny, LaVonne, ILLADEL Band, Sahli Watts, Johnny Smalls)', stage: 'Amphitheatre' },
+  { day: 'Fri', time: '5:00 PM', act: 'DJ DaDream', stage: 'Germantown' },
+  { day: 'Fri', time: '5:00–7:00 PM', act: 'PhillySlim\u2019s Underground Railroad Fashion Show', stage: 'Germantown' },
+  { day: 'Fri', time: '7:00–10:00 PM', act: 'PhillySlim\u2019s Underground Railroad Concert', stage: 'Germantown' },
+  { day: 'Sat', time: '12:00 PM', act: 'Walk For Peace and Health kicks off (Germantown Ave)', stage: 'Germantown' },
+  { day: 'Sat', time: '12:00 PM', act: 'DJ Steve Lawrence', stage: 'Germantown' },
+  { day: 'Sat', time: '12:00 PM', act: 'Tony Manz Entertainment Artist Showcase (WWUSDS & Community Artists)', stage: 'Germantown' },
+  { day: 'Sat', time: '4:00–7:00 PM', act: 'Just Believe Festival Day 2 — DJ Kool B (Fashion: Perfectly Flawless, Gobbana Fashions, Samuel Kings Designs; Performances: Gobbana, ToneAro$e, Christian Robert, Michael Isiah, Ishar, Gnomi, Band Brandon)', stage: 'Germantown' },
+  { day: 'Sat', time: '1:00 PM', act: 'Anti-Violence Film Screening of the Curriculum — Ant Brown', stage: 'Amphitheatre' },
+  { day: 'Sat', time: '1:15 PM', act: 'Ant Brown Discusses Anti-Violence Screening Film', stage: 'Amphitheatre' },
+  { day: 'Sat', time: '1:20 PM', act: 'Walk for Peace & Health Panel Discussion', stage: 'Amphitheatre' },
+  { day: 'Sat', time: '3:00–3:45 PM', act: 'Lovett Hines Legacy Ensemble', stage: 'Amphitheatre' },
+  { day: 'Sat', time: '4:00–5:00 PM', act: 'Annissa Hargrove', stage: 'Amphitheatre' },
+  { day: 'Sat', time: '5:15–6:15 PM', act: 'Tabernacle Reggae Band', stage: 'Amphitheatre' },
+  { day: 'Sat', time: '6:45–7:00 PM', act: 'Comedian Cody Jack', stage: 'Amphitheatre' },
+  { day: 'Sat', time: '7:00–7:15 PM', act: 'Lassiter', stage: 'Amphitheatre' },
+  { day: 'Sat', time: '7:30–8:30 PM', act: 'Tyrone Toomer (Tribute to Bobby Womack)', stage: 'Amphitheatre' },
+  { day: 'Sat', time: '8:45 PM', act: 'Headliner: HEATWAVE', stage: 'Amphitheatre' },
+];
+
+const VENDORS = [
+  { id: 'v1', name: "What's on the Grill", category: 'Food', booth: 'F1', loadIn: 'TBD', contact: '—' },
+  { id: 'v2', name: 'Footsies Catfish Cafe', category: 'Food', booth: 'F2', loadIn: 'Both days', contact: 'Sharon Ryan' },
+  { id: 'v3', name: 'Deliciously Lemony', category: 'Food', booth: 'F3', loadIn: 'Both days', contact: 'Shanee Bryant' },
+  { id: 'v4', name: 'Good Ole Delicious Juice Co.', category: 'Food', booth: 'F4', loadIn: 'Both days', contact: 'J. Bey' },
+  { id: 'v5', name: 'P.A.A.N', category: 'Resource', booth: 'R1', loadIn: 'Both days', contact: 'Amir Boyer' },
+  { id: 'v6', name: 'Power Interfaith', category: 'Resource', booth: 'R2', loadIn: 'Both days', contact: 'Basheemah Brown' },
+  { id: 'v7', name: 'PHS', category: 'Resource', booth: 'R3', loadIn: 'Both days', contact: 'Michael Frank' },
+  { id: 'v8', name: 'BCCN', category: 'Resource', booth: 'R4', loadIn: 'Both days', contact: 'Ms Joyce' },
+  { id: 'v9', name: 'Impactful Home Care', category: 'Resource', booth: 'R5', loadIn: 'Aug 8 only', contact: 'Dominuque Velasquez' },
+  { id: 'v10', name: 'Mt. Pleasant Bapt.', category: 'Resource', booth: 'R6', loadIn: 'Aug 8 only', contact: 'Rev. Joseph Barnes' },
+  { id: 'v11', name: 'ECA', category: 'Resource', booth: 'R7', loadIn: 'TBD', contact: 'Sandra Harmon' },
+  { id: 'v12', name: 'PECO', category: 'Resource', booth: 'R8', loadIn: 'Both days', contact: 'Devin Guilfoyle' },
+  { id: 'v13', name: 'Cindy Bass Office', category: 'Resource', booth: 'R9', loadIn: 'Both days', contact: 'Kenneth Thompson' },
+  { id: 'v14', name: 'Oak Street Health', category: 'Resource', booth: 'R10', loadIn: 'Both days', contact: 'Nataile Edmunds' },
+  { id: 'v15', name: 'Senator Shariff Street', category: 'Resource', booth: 'R11', loadIn: 'Both days', contact: 'Shinel Rivera' },
+  { id: 'v16', name: 'Willing Worker', category: 'Resource', booth: 'R12', loadIn: 'Both days', contact: 'Edna Smith' },
+  { id: 'v17', name: 'Read by 4th', category: 'Resource', booth: 'R13', loadIn: 'TBD', contact: 'Sis. Barbara Muhammad' },
+  { id: 'v18', name: "Philadelphia Sheriff's Office", category: 'Resource', booth: 'R14', loadIn: 'Both days', contact: 'Monica Mason' },
+  { id: 'v19', name: 'Germantown Info Hub', category: 'Resource', booth: 'R15', loadIn: 'Aug 8 only', contact: 'Maleka Furquan' },
+  { id: 'v20', name: 'Why Not Prosper, Inc.', category: 'Resource', booth: 'R16', loadIn: 'TBD', contact: 'Erika Johnson' },
+  { id: 'v21', name: 'Shareable Moments HomeCare', category: 'Resource', booth: 'R17', loadIn: 'Aug 8 only', contact: 'Haisomr Shadding' },
+  { id: 'v22', name: 'Big Brothers, Big Sisters', category: 'Resource', booth: 'R18', loadIn: 'Aug 8 only', contact: 'Levere Tucker' },
+  { id: 'v23', name: 'Berkshire Hathaway Fox', category: 'Resource', booth: 'R19', loadIn: 'Both days', contact: 'Nusaybah Jackson' },
+  { id: 'v24', name: 'Ubora International Inc.', category: 'Resource', booth: 'R20', loadIn: 'Both days', contact: 'Cannon Smith' },
+  { id: 'v25', name: 'Yoland McFadden', category: 'Resource', booth: 'R21', loadIn: 'TBD', contact: 'Yoland McFadden' },
+  { id: 'v26', name: 'Trash Academy', category: 'Resource', booth: 'R22', loadIn: 'Aug 8 only', contact: 'Teea Tynes' },
+  { id: 'v27', name: 'Always Best Care', category: 'Resource', booth: 'R23', loadIn: 'Both days', contact: 'Eliza M.' },
+  { id: 'v28', name: 'Graduate Philadelphia', category: 'Resource', booth: 'R24', loadIn: 'Aug 7 only', contact: 'Kelly Casanova' },
+  { id: 'v29', name: 'CATCH Inc.', category: 'Resource', booth: 'R25', loadIn: 'Aug 7 only', contact: 'Akilah Witherspoon' },
+  { id: 'v30', name: "Mike's Seafood", category: 'Food', booth: 'F5', loadIn: 'TBD', contact: 'Michael Smith' },
+  { id: 'v31', name: 'Innovage-Life Program', category: 'Resource', booth: 'R26', loadIn: 'TBD', contact: 'H. da Cruz Heggs' },
+  { id: 'v32', name: 'UR The Key', category: 'Resource', booth: 'R27', loadIn: 'Aug 7 only', contact: 'Gail Pryor' },
+  { id: 'v33', name: 'Department of Public Health', category: 'Resource', booth: 'R28', loadIn: 'TBD', contact: 'King Frayneld' },
+  { id: 'v34', name: 'Jefferson Einstein', category: 'Resource', booth: 'R29', loadIn: 'Aug 7 only', contact: 'John Rose' },
+  { id: 'v35', name: 'Farmbry and Associates', category: 'Resource', booth: 'R30', loadIn: 'Aug 8 only', contact: 'Shirley Wilson' },
+  { id: 'v36', name: 'Paragon Home Care', category: 'Resource', booth: 'R31', loadIn: 'Aug 7 only', contact: 'Felishia Fernandez' },
+  { id: 'v37', name: 'Men Who Care of Germantown', category: 'Resource', booth: 'R32', loadIn: 'Aug 8 only', contact: 'Joe Budd' },
+  { id: 'v38', name: 'LaSalle Anti-Violent', category: 'Resource', booth: 'R33', loadIn: 'TBD', contact: 'Aquilla Walker' },
+  { id: 'v39', name: 'Saleem Rouse', category: 'Food', booth: 'F6', loadIn: 'Aug 8 only', contact: 'Healthy Sheikh' },
+  { id: 'v40', name: 'Arch Well Health', category: 'Resource', booth: 'R34', loadIn: 'Aug 7 only', contact: 'Tammy Payne' },
+  { id: 'v41', name: 'Smooth It Out', category: 'Merchandise', booth: 'M1', loadIn: 'Both days', contact: 'Michelle Brokenbough' },
+  { id: 'v42', name: 'Poundcake Heaven', category: 'Food', booth: 'F7', loadIn: 'TBD', contact: 'Pamela Thornton' },
+  { id: 'v43', name: 'Los Gallos Restaurant & Taqueria', category: 'Food', booth: 'F8', loadIn: 'TBD', contact: 'Luz Jimenez' },
+  { id: 'v44', name: 'Philadelphia Tropical Treats', category: 'Food', booth: 'F9', loadIn: 'TBD', contact: 'Aleem Small' },
+  { id: 'v45', name: 'Acelero Learning', category: 'Resource', booth: 'R35', loadIn: 'Both days', contact: 'Crystal Pimentel' },
+];
+
+const CONTACTS = [
+  { id: 'p1', name: 'Zakariyya Abdur Rahman', role: 'CEO / President', radio: 'CH 1', phone: '(215) 555-0101' },
+  { id: 'p2', name: 'Majeedah Rashid', role: 'Executive Director / COO', radio: 'CH 2', phone: '(215) 555-0102' },
+  { id: 'p3', name: 'Taherrah Abdur Rahman', role: 'Fiscal Manager', radio: 'CH 3', phone: '(215) 555-0103' },
+  { id: 'p4', name: 'Sumayyah Jackson', role: 'Vendor Lead', radio: 'CH 4', phone: '(215) 555-0104' },
+  { id: 'p5', name: 'Angela Harris', role: 'Vendor Lead', radio: 'CH 5', phone: '(267) 555-0105' },
+  { id: 'p6', name: 'Timothy Tillman', role: 'Data/Outreach Coordinator', radio: 'CH 6', phone: '(215) 555-0106' },
+  { id: 'p7', name: 'Kerry Wilson', role: 'Logistics Lead', radio: 'CH 7', phone: '(267) 555-0107' },
+  { id: 'p8', name: 'Q.', role: 'Sons of Streetball', radio: 'CH 8', phone: '(725) 555-0108' },
+  { id: 'p9', name: 'Sound Krazy by DK', role: 'Sound & Lighting Engineering', radio: 'CH 9', phone: '(215) 555-0109' },
+  { id: 'p10', name: 'Tammy Boney', role: 'Uptown Entertainment', radio: 'CH 10', phone: '(215) 555-0110' },
+  { id: 'p11', name: 'Karen Coe', role: 'Hospitality', radio: 'CH 11', phone: '(215) 555-0111' },
+  { id: 'p12', name: 'Janae Jolly', role: 'Furtick Farms', radio: 'CH 12', phone: '(267) 555-0112' },
+  { id: 'p13', name: 'Malik Thompson', role: 'Marketing & Promotion', radio: 'CH 13', phone: '(267) 555-0113' },
+];
+
+const MAP_ZONES = [
+  { id: 'stage', label: 'A · Stage', left: 22, top: 8, w: 30, h: 13, rotate: -32, kind: 'stage', note: null },
+  { id: 'sound', label: 'B · Sound Engineering', left: 42, top: 15, w: 22, h: 9, rotate: -32, kind: 'facility', note: 'Sound & lighting booth beside the stage. Engineer: Sound Krazy by DK.' },
+  { id: 'vip', label: 'VIP Tent', left: 45, top: 25, w: 26, h: 12, rotate: -32, kind: 'facility', note: 'VIP tent, 20×40, positioned beside the stage.' },
+  { id: 'greenroom', label: 'C · Green Room', left: 12, top: 4, w: 18, h: 9, rotate: -20, kind: 'facility', note: 'Performer holding area behind the stage — staff/talent only.' },
+  { id: 'hospitality', label: 'D · Hospitality Tent (20×20)', left: 4, top: 34, w: 22, h: 9, rotate: -12, kind: 'facility', note: 'Staff & guest hospitality tent, 20×20.' },
+  { id: 'bikerack', label: 'Bike Rack', left: 73, top: 3, w: 24, h: 7, rotate: 20, kind: 'facility', note: 'Bike rack / bike valet parking.' },
+  { id: 'vending1', label: '20–24', left: 67, top: 6, w: 13, h: 24, rotate: 25, kind: 'vendor', note: 'Numbered vending spaces along the path, 20–24.' },
+  { id: 'vending2', label: '14–19', left: 79, top: 13, w: 13, h: 28, rotate: 25, kind: 'vendor', note: 'Numbered vending spaces along the path, 14–19.' },
+  { id: 'powerhouse', label: 'Power House', left: 24, top: 24, w: 12, h: 8, kind: 'facility', note: 'Power distribution point for the festival grounds.' },
+  { id: 'playground', label: 'Playground', left: 34, top: 34, w: 20, h: 16, shape: 'oval', kind: 'activity', note: 'Playground — families welcome.' },
+  { id: 'portapotty', label: 'Porta Potties (×2)', left: 55, top: 40, w: 14, h: 8, kind: 'facility', note: '2 porta potties near the playground.' },
+  { id: 'foodvendor', label: 'Food Vendor', left: 70, top: 44, w: 16, h: 8, kind: 'vendor', note: 'Food vendor booth near Germantown & Gratz.' },
+  { id: 'activity', label: 'Activity Area', left: 74, top: 52, w: 20, h: 10, kind: 'activity', note: 'General activities area.' },
+  { id: 'boxing', label: 'F · Boxing', left: 8, top: 55, w: 20, h: 9, kind: 'activity', note: 'Boxing exhibitions & activities.' },
+  { id: 'ballin', label: 'E · Ballin for Peace', left: 8, top: 65, w: 30, h: 9, kind: 'activity', note: 'Basketball tournament — Ballin for Peace.' },
+  { id: 'foodtrucks1', label: 'Food Trucks', left: 30, top: 74, w: 22, h: 9, kind: 'vendor', note: 'Staggered food trucks along Germantown Ave.' },
+  { id: 'foodtrucks2', label: 'Food Trucks', left: 54, top: 74, w: 22, h: 9, kind: 'vendor', note: 'Staggered food trucks along Germantown Ave.' },
+  { id: 'parking', label: 'Parking', left: 66, top: 65, w: 28, h: 9, kind: 'facility', note: 'Park-out lot — staff & vendor parking.' },
+  { id: 'entrance', label: 'Germantown Ave · Entrance', left: 6, top: 88, w: 88, h: 8, kind: 'entrance', note: 'Main public entrance along Germantown Ave.' },
+];
+
+function initials(name) {
+  return name.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase();
+}
+
+class Component extends DCLogic {
+  state = {
+    tab: 'home',
+    day: 'Fri',
+    stageFilter: 'All',
+    vendorFilter: 'All',
+    scheduleSearch: '',
+    vendorSearch: '',
+    checkedIn: {},
+    selectedContactId: null,
+    selectedZoneId: null,
+    now: new Date(),
+  };
+
+  componentDidMount() {
+    this._tick = setInterval(() => this.setState({ now: new Date() }), 30000);
+  }
+
+  componentWillUnmount() {
+    clearInterval(this._tick);
+  }
+
+  themeFor(name) {
+    if (name === 'utility') {
+      return {
+        bg: 'oklch(0.98 0.002 250)',
+        card: '#ffffff',
+        text: 'oklch(0.2 0.01 250)',
+        textMuted: 'oklch(0.5 0.01 250)',
+        accent: 'oklch(0.52 0.14 250)',
+        accent2: 'oklch(0.55 0.03 250)',
+        headerFont: '-apple-system, system-ui, sans-serif',
+        bodyFont: '-apple-system, system-ui, sans-serif',
+        radiusPx: '12px',
+        tabBarBg: 'rgba(255,255,255,0.92)',
+        divider: 'oklch(0.9 0.006 250)',
+        mapBg: 'oklch(0.965 0.004 250)',
+        roleLabel: 'Staff dashboard — Give Back Festival',
+      };
+    }
+    return {
+      bg: 'oklch(0.975 0.006 140)',
+      card: '#ffffff',
+      text: 'oklch(0.22 0.02 145)',
+      textMuted: 'oklch(0.5 0.02 145)',
+      accent: 'oklch(0.4 0.1 145)',
+      accent2: 'oklch(0.22 0.01 145)',
+      headerFont: '"Anton", system-ui, sans-serif',
+      bodyFont: '-apple-system, system-ui, sans-serif',
+      radiusPx: '18px',
+      tabBarBg: 'rgba(255,255,255,0.94)',
+      divider: 'oklch(0.9 0.015 145)',
+      mapBg: 'oklch(0.95 0.015 145)',
+      roleLabel: 'Staff dashboard — let\u2019s make it a great one',
+    };
+  }
+
+  zoneColor(theme, kind) {
+    if (kind === 'stage') return theme === 'utility' ? 'oklch(0.52 0.14 250)' : 'oklch(0.4 0.1 145)';
+    if (kind === 'vendor') return theme === 'utility' ? 'oklch(0.7 0.1 190)' : 'oklch(0.6 0.08 145)';
+    if (kind === 'entrance') return theme === 'utility' ? 'oklch(0.6 0.02 250)' : 'oklch(0.3 0.02 145)';
+    if (kind === 'activity') return theme === 'utility' ? 'oklch(0.68 0.12 25)' : 'oklch(0.62 0.16 45)';
+    return theme === 'utility' ? 'oklch(0.75 0.05 250)' : 'oklch(0.85 0.03 145)';
+  }
+
+  renderVals() {
+    const themeName = this.props.theme ?? 'bold';
+    const T = this.themeFor(themeName);
+    const s = this.state;
+
+    const setTab = (tab) => () => this.setState({ tab, selectedContactId: null, selectedZoneId: null });
+
+    const tabDefs = [
+      { id: 'home', label: 'Home' },
+      { id: 'schedule', label: 'Schedule' },
+      { id: 'vendors', label: 'Vendors' },
+      { id: 'contacts', label: 'Contacts' },
+      { id: 'map', label: 'Map' },
+    ];
+    const tabs = tabDefs.map(td => ({
+      label: td.label,
+      onClick: setTab(td.id),
+      dotColor: s.tab === td.id ? T.accent : T.divider,
+      labelColor: s.tab === td.id ? T.text : T.textMuted,
+    }));
+
+    const chipStyle = (active) => ({
+      bg: active ? T.accent : T.card,
+      color: active ? '#fff' : T.textMuted,
+      border: active ? T.accent : T.divider,
+    });
+
+    const dayTabs = ['Fri', 'Sat'].map(d => ({
+      label: d === 'Fri' ? 'Friday Aug 7' : 'Saturday Aug 8',
+      onClick: () => this.setState({ day: d }),
+      bg: s.day === d ? T.accent : T.card,
+      color: s.day === d ? '#fff' : T.textMuted,
+    }));
+
+    const stageNames = ['All', 'Amphitheatre', 'Germantown'];
+    const stageChips = stageNames.map(st => {
+      const active = s.stageFilter === st;
+      const c = chipStyle(active);
+      return { label: st === 'All' ? 'All Stages' : st + ' Stage', onClick: () => this.setState({ stageFilter: st }), ...c };
+    });
+
+    const stageBadge = (stage) => {
+      const map = {
+        Amphitheatre: { bg: themeName === 'utility' ? 'oklch(0.92 0.03 250)' : 'oklch(0.9 0.05 145)', color: themeName === 'utility' ? 'oklch(0.4 0.1 250)' : 'oklch(0.35 0.1 145)' },
+        Germantown: { bg: themeName === 'utility' ? 'oklch(0.94 0.02 190)' : 'oklch(0.9 0.06 190)', color: themeName === 'utility' ? 'oklch(0.42 0.06 190)' : 'oklch(0.42 0.1 190)' },
+      };
+      return map[stage];
+    };
+
+    const showTeenSummit = this.props.showTeenSummit ?? false;
+    const filteredSchedule = SCHEDULE.filter(x => x.act !== 'Teen Summit' || showTeenSummit)
+      .filter(x => x.day === s.day && (s.stageFilter === 'All' || x.stage === s.stageFilter))
+      .filter(x => x.act.toLowerCase().includes(s.scheduleSearch.toLowerCase()))
+      .map(x => ({ ...x, stage: x.stage + ' Stage', stageBg: stageBadge(x.stage).bg, stageColor: stageBadge(x.stage).color }));
+
+    const vendorCatNames = ['All', 'Food', 'Resource', 'Merchandise'];
+    const vendorCategoryChips = vendorCatNames.map(cat => {
+      const active = s.vendorFilter === cat;
+      const c = chipStyle(active);
+      return { label: cat, onClick: () => this.setState({ vendorFilter: cat }), ...c };
+    });
+
+    const filteredVendors = VENDORS.filter(v => s.vendorFilter === 'All' || v.category === s.vendorFilter)
+      .filter(v => v.name.toLowerCase().includes(s.vendorSearch.toLowerCase()))
+      .map(v => {
+        const checked = !!s.checkedIn[v.id];
+        return {
+          ...v,
+          statusText: checked ? 'Checked In' : 'Check In',
+          statusBg: checked ? (themeName === 'utility' ? 'oklch(0.9 0.06 150)' : 'oklch(0.88 0.1 150)') : T.bg,
+          statusColor: checked ? (themeName === 'utility' ? 'oklch(0.35 0.1 150)' : 'oklch(0.35 0.12 150)') : T.textMuted,
+          onToggle: () => this.setState(st => ({ checkedIn: { ...st.checkedIn, [v.id]: !st.checkedIn[v.id] } })),
+        };
+      });
+
+    const radioOverride = this.props.radioChannelOverride ?? 'CH 3';
+    const contacts = CONTACTS.map((c, i) => ({
+      ...c,
+      radio: radioOverride,
+      initials: initials(c.name),
+      avatarBg: [T.accent, T.accent2][i % 2],
+      onClick: () => this.setState({ selectedContactId: c.id }),
+    }));
+
+    const selectedContactRaw = CONTACTS.find(c => c.id === s.selectedContactId);
+    let selectedContact = null;
+    if (selectedContactRaw) {
+      const digits = selectedContactRaw.phone.replace(/[^\d+]/g, '');
+      selectedContact = {
+        ...selectedContactRaw,
+        radio: radioOverride,
+        initials: initials(selectedContactRaw.name),
+        avatarBg: T.accent,
+        phoneDigits: digits,
+        callHref: 'tel:' + digits,
+        textHref: 'sms:' + digits,
+      };
+    }
+
+    const zoneLabelOverrides = {
+      stage: this.props.mainStageLabel ?? 'A · Stage',
+      ballin: this.props.amphitheaterLabel ?? 'E · Ballin for Peace',
+      youth: this.props.youthAreaLabel ?? 'G · Youth Activities',
+      hospitality: this.props.hospitalityLabel ?? 'D · Hospitality Tent',
+    };
+    const mapZones = MAP_ZONES.map(z => {
+      const color = this.zoneColor(themeName, z.kind);
+      const selected = s.selectedZoneId === z.id;
+      return {
+        ...z,
+        label: zoneLabelOverrides[z.id] ?? z.label,
+        note: z.id === 'stage' ? (this.props.mainStageNote ?? 'Underground Railroad taking place on Friday and the Headliner, HeatWave, will be on Saturday. Sound Check begins 8AM. Stage Manager: DK') : z.note,
+        leftPct: z.left, topPct: z.top, wPct: z.w, hPct: z.h,
+        color,
+        radius: z.shape === 'oval' ? '50%' : (themeName === 'utility' ? '6px' : '10px'),
+        rotateDeg: z.rotate ?? 0,
+        textColor: z.kind === 'facility' ? T.text : '#fff',
+        selectedBorder: selected ? T.text : 'transparent',
+        onClick: () => this.setState({ selectedZoneId: z.id }),
+      };
+    });
+
+    const mapLegend = [
+      { label: 'Stage', color: this.zoneColor(themeName, 'stage') },
+      { label: 'Activities', color: this.zoneColor(themeName, 'activity') },
+      { label: 'Vendors', color: this.zoneColor(themeName, 'vendor') },
+      { label: 'Facilities', color: this.zoneColor(themeName, 'facility') },
+      { label: 'Entrance/Path', color: this.zoneColor(themeName, 'entrance') },
+    ];
+
+    const selectedZoneRaw = MAP_ZONES.find(z => z.id === s.selectedZoneId);
+    const selectedZone = selectedZoneRaw ? {
+      ...selectedZoneRaw,
+      color: this.zoneColor(themeName, selectedZoneRaw.kind),
+      label: zoneLabelOverrides[selectedZoneRaw.id] ?? selectedZoneRaw.label,
+      note: selectedZoneRaw.id === 'stage' ? (this.props.mainStageNote ?? 'Underground Railroad taking place on Friday and the Headliner, HeatWave, will be on Saturday. Sound Check begins 8AM. Stage Manager: DK') : selectedZoneRaw.note,
+    } : null;
+
+    const checkedCount = Object.values(s.checkedIn).filter(Boolean).length;
+
+    const startStr = this.props.festivalStartDate ?? '2026-08-28';
+    const endStr = this.props.festivalEndDate ?? '2026-08-29';
+    const festStart = new Date(startStr + 'T00:00:00');
+    const festEnd = new Date(endStr + 'T23:59:59');
+    const now = this.state.now;
+    const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const startOfFest = new Date(festStart.getFullYear(), festStart.getMonth(), festStart.getDate());
+    const daysUntil = Math.round((startOfFest - startOfToday) / 86400000);
+
+    let countdownText;
+    if (daysUntil > 1) {
+      countdownText = `Festival starts in ${daysUntil} days!`;
+    } else if (daysUntil === 1) {
+      countdownText = 'Festival starts tomorrow!';
+    } else if (now <= festEnd) {
+      countdownText = 'Festival is live — happening now!';
+    } else {
+      const daysSince = Math.round((startOfToday - startOfFest) / 86400000);
+      countdownText = `Thank you! ${daysSince} days since the festival`;
+    }
+
+    return {
+      theme: T,
+      isHome: s.tab === 'home',
+      isSchedule: s.tab === 'schedule',
+      isVendors: s.tab === 'vendors',
+      isContacts: s.tab === 'contacts',
+      isMap: s.tab === 'map',
+      tabs,
+      quickActions: [
+        { label: 'View today\u2019s schedule', color: T.accent, onClick: setTab('schedule') },
+        { label: 'Vendor check-in', color: T.accent2, onClick: setTab('vendors') },
+        { label: 'Emergency contacts', color: T.accent, onClick: setTab('contacts') },
+      ],
+      vendorsCheckedInCount: checkedCount,
+      vendorsTotalCount: VENDORS.length,
+      contactsCount: CONTACTS.length,
+      dayTabs,
+      stageChips,
+      filteredSchedule,
+      scheduleEmpty: filteredSchedule.length === 0,
+      alertBanner: this.props.alertBanner ?? '',
+      showHowTo: true,
+      scheduleSearch: s.scheduleSearch,
+      onScheduleSearch: (e) => this.setState({ scheduleSearch: e.target.value }),
+      vendorSearch: s.vendorSearch,
+      onVendorSearch: (e) => this.setState({ vendorSearch: e.target.value }),
+      countdownText,
+      vendorCategoryChips,
+      filteredVendors,
+      contacts,
+      selectedContact,
+      closeContact: () => this.setState({ selectedContactId: null }),
+      mapZones,
+      mapLegend,
+      selectedZone,
+      closeZone: () => this.setState({ selectedZoneId: null }),
+      stop: (e) => e.stopPropagation(),
+    };
+  }
+}
+
+</script>
+</body>
+</html>
